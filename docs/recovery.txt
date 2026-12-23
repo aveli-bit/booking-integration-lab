@@ -1,0 +1,58 @@
+git status --short
+ M docs/contract.md
+git diff
+diff --git a/docs/contract.md b/docs/contract.md
+index 0ab2b2d..745eac5 100644
+--- a/docs/contract.md
++++ b/docs/contract.md
+@@ -9,3 +9,4 @@ POST /bookings принимает JSON-объект с полем room (непу
+ с ключами booking_id и room. Для некорректной комнаты он поднимает ValueError.
+ Состояние хранится в памяти экземпляра и сбрасывается при перезапуске.
+ HTTP-тесты слушают только 127.0.0.1 на порту, который выделяет ОС.
++Пустое поле room отклоняется без расходования идентификатора.
+git show HEAD -- service.py
+commit 7e66950049ed377adc14bba4a01980b4baa0a844
+Author: Integration Lab <integration@example.invalid>
+Date:   Thu Dec 24 00:46:30 2026 +0300
+
+    Demo: introduce incompatible response field
+
+diff --git a/service.py b/service.py
+index 0b28a39..495565f 100644
+--- a/service.py
++++ b/service.py
+@@ -10,6 +10,6 @@ class BookingService:
+         if not isinstance(room, str) or not room.strip():
+             raise ValueError("invalid room")
+         booking_id = next(self._ids)
+-        booking = {"booking_id": booking_id, "room": room}
++        booking = {"id": booking_id, "room": room}
+         self._bookings[booking_id] = booking
+         return booking.copy()
+git stash push -m "recovery: useful note" -- docs/contract.md
+Saved working directory and index state On recovery-demo: recovery: useful note
+git stash show --stat "stash@{0}"
+ docs/contract.md | 1 +
+ 1 file changed, 1 insertion(+)
+git revert --no-edit HEAD
+[recovery-demo cc0d0ba] Revert "Demo: introduce incompatible response field"
+ Date: Thu Dec 24 00:46:31 2026 +0300
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+git stash apply "stash@{0}"
+On branch recovery-demo
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   docs/contract.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+git diff main -- docs/contract.md
+diff --git a/docs/contract.md b/docs/contract.md
+index 0ab2b2d..745eac5 100644
+--- a/docs/contract.md
++++ b/docs/contract.md
+@@ -9,3 +9,4 @@ POST /bookings принимает JSON-объект с полем room (непу
+ с ключами booking_id и room. Для некорректной комнаты он поднимает ValueError.
+ Состояние хранится в памяти экземпляра и сбрасывается при перезапуске.
+ HTTP-тесты слушают только 127.0.0.1 на порту, который выделяет ОС.
++Пустое поле room отклоняется без расходования идентификатора.
