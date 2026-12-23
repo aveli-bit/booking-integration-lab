@@ -53,9 +53,8 @@ apply, оставив резервную запись до проверки. С�
     .venv/Scripts/python.exe -m pip install -r requirements.lock.txt
     .venv/Scripts/python.exe -m pytest -q
 
-В архиве есть api.diff и service.diff относительно общей основы.
-Полная Git-история с ветками доступна в history.bundle:
+## Ветки на GitHub
 
-    git clone -b main history.bundle booking-integration
-    git -C booking-integration branch -a
-    git -C booking-integration log --all --graph --oneline
+- [HTTP-ветка](https://github.com/aveli-bit/booking-integration-lab/tree/api)
+- [Сервисная ветка](https://github.com/aveli-bit/booking-integration-lab/tree/service)
+- [Учебная ветка восстановления](https://github.com/aveli-bit/booking-integration-lab/tree/recovery-demo)
