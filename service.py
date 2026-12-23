@@ -10,6 +10,6 @@ class BookingService:
         if not isinstance(room, str) or not room.strip():
             raise ValueError("invalid room")
         booking_id = next(self._ids)
-        booking = {"booking_id": booking_id, "room": room}
+        booking = {"id": booking_id, "room": room}
         self._bookings[booking_id] = booking
         return booking.copy()
